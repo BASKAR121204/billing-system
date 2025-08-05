@@ -1,0 +1,14 @@
+{% extends "page.html" %}
+   {% block content %}
+   <h1>orders adding page</h1>
+   <a href="/orders/orders/">
+      <button>back</button>
+      <br><br>
+   </a>
+   <br><br>
+   <form action="" method="POST">
+      {% csrf_token %}
+      {{order_form}}
+      <input type="submit">
+   </form>
+   {% endblock %}

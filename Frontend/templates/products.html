@@ -1,0 +1,49 @@
+ {% extends "page.html" %}
+   {% block content %}
+   <h1>all products </h1>
+   <a href="/inventory/products/add/">
+    <button>add products</button>
+   </a>
+   <table>
+    <thead>
+        <tr>
+            <th>product name  </th>
+            <th>product code  </th>
+            <th>price </th>
+            <th>gst </th>
+            <th>food product</th>
+            <th>picture</th>
+            <th>update</th>
+            <th>delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in all_products %}
+        <tr>
+            <td>{{product.product_name}}</td>
+            <td>{{product.product_code}}</td>
+            <td>{{product.price}}</td>
+            <td>{{product.gst}}</td>
+            <td>{{product.food_product}}</td>
+            <td>
+                {% if product.picture %}
+                <img src="{{product.picture.url}}" alt="thumbnail" width="200px">
+                {% else %}
+                no picture
+                {%endif%}
+            </td>
+            <td>
+               <a href="{% url 'product_update' product.id %}">
+                    <button>update</button>
+                </a>
+            </td>
+            <td>
+                <a href="{% url 'product_delete' product.id %}">
+                    <button>delete</button>
+                </a>
+            </td>
+        </tr>
+        {%endfor%}
+    </tbody>
+   </table>
+   {% endblock %}

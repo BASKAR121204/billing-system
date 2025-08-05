@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <h1>signup page</h1>
+ <form action="" method="POST">
+    {% csrf_token %}
+  <div class="form-group">
+    <label for="exampleInputEmail1">user name</label>
+    <input type="text" class="form-control" name="username"  required>
+  </div>
+  <p class="text-danger fw-bold">{{error}}</p>
+  <div class="form-group">
+    <label for="exampleInputPassword1">Password</label>
+    <input type="password" class="form-control" name="password"  required>
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">first name</label>
+    <input type="text" class="form-control" name="first_name"  required>
+  </div>
+    <div class="form-group">
+    <label for="exampleInputEmail1">last name</label>
+    <input type="text" class="form-control" name="last_name"  required>
+  </div>
+    <div class="form-group">
+    <label for="exampleInputEmail1">email</label>
+    <input type="email" class="form-control" name="email" required>
+  </div>
+    <div class="form-group">
+    <label for="exampleInputEmail1">age</label>
+    <input type="number" class="form-control" name="age" required>
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">user role</label>
+    <input type="number" class="form-control" name="role" required>
+  </div>
+  
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</body>
+</html>

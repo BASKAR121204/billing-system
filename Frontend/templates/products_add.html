@@ -1,0 +1,16 @@
+{% extends "page.html" %}
+   {% block content %}
+   <h1>products adding page</h1>
+   <a href="/inventory/products/">
+      <button>back</button>
+   </a>
+   <div class="container">
+   <form action="" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{product_form}}
+      <br><br>
+      <input type="submit" value="Add Product" class="btn btn-primary">
+   </form>
+   </div>
+   
+   {% endblock %}
